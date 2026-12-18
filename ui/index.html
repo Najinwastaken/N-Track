@@ -12,6 +12,28 @@
       <header class="titlebar" data-tauri-drag-region>
         <span class="app-title">N-Track</span>
         <div class="titlebar-spacer" data-tauri-drag-region></div>
+        <div class="language-picker" id="language-picker">
+          <button
+            type="button"
+            class="language-button"
+            id="language-button"
+            title="Interface language"
+            aria-label="Interface language"
+            aria-haspopup="true"
+            aria-expanded="false"
+            aria-controls="language-menu"
+          >
+            <span id="language-code">EN</span>
+            <svg class="language-chevron" viewBox="0 0 10 6" aria-hidden="true">
+              <path d="M0 0l5 6 5-6z" fill="currentColor"/>
+            </svg>
+          </button>
+          <div class="language-menu" id="language-menu" aria-label="Interface language">
+            <button type="button" class="language-option" data-language="ru" aria-selected="false">RU</button>
+            <button type="button" class="language-option" data-language="ua" aria-selected="false">UA</button>
+            <button type="button" class="language-option selected" data-language="en" aria-selected="true">EN</button>
+          </div>
+        </div>
         <div class="titlebar-button" id="minimize-window">
           <svg viewBox="0 0 11 11" aria-hidden="true">
             <line x1="0" y1="5.5" x2="11" y2="5.5" stroke="currentColor" stroke-width="1.4"/>

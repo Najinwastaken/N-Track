@@ -14,6 +14,7 @@ N-Track is a compact now-playing widget for Windows, built with Rust and Tauri. 
 - Copies the current track as `Artist — Title`.
 - Writes the current track to `current_track.txt` next to the executable.
 - Runs as a small, frameless desktop widget without a frontend build step.
+- Provides English, Russian, and Ukrainian interface languages with a title-bar language selector.
 
 N-Track only reads media information. It does not control playback, store listening history, or require music-service accounts.
 
@@ -61,11 +62,12 @@ You can copy it to any convenient folder and run it there. The application write
 
 ## Controls
 
+- **Language selector** — switches between English, Russian, and Ukrainian. The selected language is remembered between launches.
 - **Source picker** — displays available media sessions and lets you pin a source. If the selected source disappears, N-Track returns to automatic selection.
 - **STOP / START** — pauses or resumes monitoring and text-file updates. It does not pause the media player.
 - **COPY** — copies the current track to the clipboard.
 
-The interface is available in English.
+The interface is available in English, Russian, and Ukrainian.
 
 ## Using with OBS
 

@@ -40,6 +40,8 @@ body {
 
 /* Title bar */
 .titlebar {
+  position: relative;
+  z-index: 40;
   display: flex;
   flex-shrink: 0;
   align-items: center;
@@ -84,6 +86,105 @@ body {
 .titlebar-button svg {
   width: 11px;
   height: 11px;
+}
+
+/* Language picker */
+.language-picker {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-self: stretch;
+  align-items: center;
+  margin-right: 4px;
+}
+
+.language-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-width: 48px;
+  height: 24px;
+  padding: 0 7px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 120ms ease, border-color 120ms ease, color 120ms ease;
+}
+
+.language-button:hover,
+.language-picker.open .language-button {
+  color: var(--text);
+  background: rgba(79, 140, 255, 0.08);
+  border-color: rgba(79, 140, 255, 0.55);
+}
+
+.language-chevron {
+  width: 7px;
+  height: 5px;
+  transition: transform 180ms ease;
+}
+
+.language-picker.open .language-chevron {
+  color: var(--accent);
+  transform: rotate(180deg);
+}
+
+.language-menu {
+  position: absolute;
+  top: calc(100% + 2px);
+  right: 0;
+  z-index: 50;
+  width: 64px;
+  padding: 3px;
+  background: rgba(14, 19, 34, 0.96);
+  border: 1px solid rgba(79, 140, 255, 0.22);
+  border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px) scale(0.97);
+  transition: opacity 140ms ease, transform 140ms ease;
+  backdrop-filter: blur(16px);
+}
+
+.language-picker.open .language-menu {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) scale(1);
+}
+
+.language-option {
+  display: block;
+  width: 100%;
+  padding: 5px 7px;
+  color: var(--muted);
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.6px;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 100ms ease, color 100ms ease;
+}
+
+.language-option:hover {
+  color: var(--text);
+  background: rgba(79, 140, 255, 0.16);
+}
+
+.language-option.selected {
+  color: var(--text);
+  background: rgba(79, 140, 255, 0.24);
 }
 
 /* Current track */
