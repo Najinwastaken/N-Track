@@ -5,12 +5,12 @@ const { listen } = window.__TAURI__.event;
 const appWindow = window.__TAURI__.window.getCurrentWindow();
 
 const STATUS_LABELS = Object.freeze({
-  playing: "играет",
-  paused: "пауза",
-  stopped: "остановлено",
-  changing: "переключение",
-  opened: "открыто",
-  closed: "закрыто",
+  playing: "Playing",
+  paused: "Paused",
+  stopped: "Stopped",
+  changing: "Changing",
+  opened: "Opened",
+  closed: "Closed",
 });
 const COPY_FEEDBACK_DURATION_MS = 900;
 
@@ -65,7 +65,7 @@ function updatePickerField() {
     return;
   }
 
-  element("source-picker-label").textContent = "Нет источников";
+  element("source-picker-label").textContent = "No sources";
   setStatusDot("source-picker-dot");
 }
 
@@ -78,11 +78,11 @@ function renderTrack(payload) {
   const artist = element("track-artist");
 
   if (!payload.has_track) {
-    title.textContent = "Ничего не играет";
+    title.textContent = "Nothing is playing";
     title.title = "";
     artist.textContent = payload.source_name
-      ? "источник на паузе или пуст"
-      : "запустите плеер или включите трек";
+      ? "Source is paused or empty"
+      : "Start a media player or play a track";
     artist.title = "";
     element("source-name").textContent = payload.source_name || "—";
     setStatusDot("track-status-dot", payload.status);
@@ -90,7 +90,7 @@ function renderTrack(payload) {
     return;
   }
 
-  title.textContent = payload.title || "Без названия";
+  title.textContent = payload.title || "Untitled";
   title.title = payload.title || "";
   artist.textContent = payload.artist || payload.album || "";
   artist.title = payload.artist || "";
@@ -113,7 +113,7 @@ function renderSourcePanel() {
   if (sessions.length === 0) {
     const emptyMessage = document.createElement("div");
     emptyMessage.className = "picker-empty";
-    emptyMessage.textContent = "Нет активных источников";
+    emptyMessage.textContent = "No active sources";
     panel.appendChild(emptyMessage);
     return;
   }
@@ -211,7 +211,7 @@ element("toggle-monitoring").addEventListener("click", () => {
   isMonitoring = !isMonitoring;
 
   const button = element("toggle-monitoring");
-  button.textContent = isMonitoring ? "СТОП" : "СТАРТ";
+  button.textContent = isMonitoring ? "STOP" : "START";
   button.classList.toggle("stopped", !isMonitoring);
 
   invoke("set_running", { running: isMonitoring }).catch((error) => {
@@ -241,11 +241,11 @@ element("copy-track").addEventListener("click", async () => {
 
     const button = element("copy-track");
     button.classList.add("copied");
-    button.textContent = "СКОПИРОВАНО ✓";
+    button.textContent = "COPIED ✓";
 
     setTimeout(() => {
       button.classList.remove("copied");
-      button.textContent = "КОПИРОВАТЬ";
+      button.textContent = "COPY";
     }, COPY_FEEDBACK_DURATION_MS);
   } catch (error) {
     reportError("Failed to copy the current track:", error);

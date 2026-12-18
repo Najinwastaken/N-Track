@@ -62,10 +62,10 @@ You can copy it to any convenient folder and run it there. The application write
 ## Controls
 
 - **Source picker** — displays available media sessions and lets you pin a source. If the selected source disappears, N-Track returns to automatic selection.
-- **СТОП / СТАРТ** — pauses or resumes monitoring and text-file updates. It does not pause the media player.
-- **КОПИРОВАТЬ** — copies the current track to the clipboard.
+- **STOP / START** — pauses or resumes monitoring and text-file updates. It does not pause the media player.
+- **COPY** — copies the current track to the clipboard.
 
-The interface is currently available in Russian.
+The interface is available in English.
 
 ## Using with OBS
 
