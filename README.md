@@ -1,6 +1,6 @@
 # N-Track
 
-**[Русская версия](README.ru.md)**
+English | [Русский](README.ru.md)
 
 N-Track is a compact now-playing widget for Windows, built with Rust and Tauri. It displays the current track, media source, playback status, and available cover art, and can export the track information for streaming tools such as OBS.
 
